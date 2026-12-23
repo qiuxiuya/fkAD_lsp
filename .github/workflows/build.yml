@@ -128,6 +128,7 @@ jobs:
           SAFE_VERSION: ${{ steps.ver.outputs.safe_version }}
         run: |
           set -euo pipefail
+          chmod +x ./gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace \
             -PversionName="$VERSION_NAME"
           mkdir -p dist
