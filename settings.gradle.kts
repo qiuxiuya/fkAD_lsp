@@ -11,12 +11,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven {
-            name = "Xposed"
-            url = uri("https://api.xposed.info/")
-        }
     }
 }
 
-rootProject.name = "JDClean"
+rootProject.name = "ADTools"
 include(":app")

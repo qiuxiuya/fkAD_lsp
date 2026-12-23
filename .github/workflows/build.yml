@@ -94,7 +94,7 @@ jobs:
           fi
           echo "Using sdkmanager: $SDKMANAGER"
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -136,13 +136,13 @@ jobs:
           if [ ! -f "$APK_SRC" ]; then
             APK_SRC="app/build/outputs/apk/release/app-release-unsigned.apk"
           fi
-          cp "$APK_SRC" "dist/JDClean-${SAFE_VERSION}.apk"
+          cp "$APK_SRC" "dist/ADTools-${SAFE_VERSION}.apk"
           ls -lh dist/
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: JDClean-${{ steps.ver.outputs.safe_version }}
+          name: ADTools-${{ steps.ver.outputs.safe_version }}
           path: dist/*.apk
           if-no-files-found: error
 
@@ -151,7 +151,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
-          name: JDClean ${{ steps.ver.outputs.tag }}
+          name: ADTools ${{ steps.ver.outputs.tag }}
           target_commitish: ${{ github.sha }}
           files: dist/*.apk
           generate_release_notes: true

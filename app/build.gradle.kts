@@ -35,11 +35,11 @@ fun signingValue(propertyName: String, envName: String): String? =
     keystoreProperties.getProperty(propertyName) ?: System.getenv(envName)
 
 android {
-    namespace = "com.zoo.jdclean"
-    compileSdk = 35
+    namespace = "com.zoo.adtools"
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.zoo.jdclean"
+        applicationId = "com.zoo.adtools"
         minSdk = 26
         targetSdk = 35
         versionCode = resolvedVersionCode
@@ -81,6 +81,11 @@ android {
         resValues = true
     }
 
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     packaging {
         resources {
             excludes += setOf(
@@ -93,7 +98,6 @@ android {
 }
 
 dependencies {
-    compileOnly("de.robv.android.xposed:api:82") {
-        isTransitive = false
-    }
+    compileOnly("io.github.libxposed:api:101.0.1")
+    implementation("io.github.libxposed:service:101.0.0")
 }

@@ -17,4 +17,8 @@
     <color name="card_stroke">#0A000000</color>
     <color name="icon_bg">#E1251B</color>
     <color name="icon_fg">#FFFFFF</color>
+    <color name="status_ok_bg">#E8F7EE</color>
+    <color name="status_ok_fg">#1B7F4B</color>
+    <color name="status_warn_bg">#FFF4E5</color>
+    <color name="status_warn_fg">#B26A00</color>
 </resources>

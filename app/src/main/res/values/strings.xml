@@ -1,21 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">京东净化</string>
-    <string name="xposed_description">隐藏京东底部导航分区（特价 / 首页 / 秒送 / 新品）及角标红点</string>
-    <string name="target_app_name">京东</string>
-    <string name="target_package_name">com.jingdong.app.mall</string>
-    <string name="module_badge">LSPosed 模块 · 静态作用域：京东</string>
+    <string name="app_name">ADTools</string>
+    <string name="app_subtitle">LSPosed 模块 · 多应用工具箱</string>
+    <string name="xposed_description">ADTools：多应用 LSPosed 工具箱（当前支持京东：隐藏底部导航分区与角标）</string>
+    <string name="module_version_name" translatable="false">1.0.0</string>
+    <string name="version_format">版本 %1$s</string>
+
+    <string name="service_connected">LSPosed 服务已连接</string>
+    <string name="service_disconnected">未连接 LSPosed 服务 · 请确认已在 LSPosed 启用模块</string>
+
+    <string name="apps_section_title">应用</string>
+    <string name="apps_section_subtitle">点击应用进入对应功能设置，后续会继续接入更多软件</string>
+    <string name="jd_app_name">京东</string>
+    <string name="jd_app_desc">隐藏底部一级分区（特价 / 首页 / 秒送 / 新品）与角标红点</string>
+
     <string name="master_title">启用模块</string>
     <string name="master_subtitle">关闭后所有隐藏规则失效，恢复京东默认导航栏</string>
     <string name="sections_title">分区隐藏</string>
-    <string name="sections_subtitle">关闭对应分区后，底部导航栏将移除该分区并自动重排</string>
-    <string name="switch_hide_tab">隐藏该分区</string>
+    <string name="sections_subtitle">开启后从底部导航栏移除该分区并自动重排</string>
     <string name="switch_hide_badge">隐藏角标 / 红点</string>
+    <string name="switch_hide_badge_subtitle">隐藏「%1$s」分区上的红点与数字角标</string>
     <string name="common_title">通用</string>
     <string name="hide_all_badges_title">隐藏全部角标</string>
     <string name="hide_all_badges_subtitle">忽略分区设置，隐藏底部导航栏所有红点与角标</string>
-    <string name="footer_note">修改后请重启京东（或重新进入主页）生效。\n本模块仅作用于 com.jingdong.app.mall，不会修改其他应用。</string>
+
     <string name="about_title">关于</string>
-    <string name="about_body">静态作用域：com.jingdong.app.mall\n适配版本：京东 16.2.85（103215）\nHook：NavigationGroup.setNavigationButton / RedPointView</string>
-    <string name="version_format">版本 %1$s</string>
+    <string name="about_body">ADTools 版本：%1$s\n静态作用域：com.jingdong.app.mall\n框架 API：libxposed 现代 API 101\n配置同步：LSPosed Remote Preferences\nHook：NavigationGroup.setNavigationButton / RedPointView</string>
+    <string name="main_footer">本模块使用 LSPosed 现代 API（libxposed）与 Remote Preferences 同步配置。\n修改设置后请强行停止并重新打开京东。</string>
+    <string name="jd_footer_note">修改后请重启京东（或重新进入主页）生效。\n本模块仅作用于 com.jingdong.app.mall，不会修改其他应用。\n模块版本：%1$s</string>
 </resources>

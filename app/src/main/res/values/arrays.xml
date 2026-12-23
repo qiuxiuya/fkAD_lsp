@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- LSPosed 静态作用域：只声明京东 -->
-    <string-array name="xposed_scope">
-        <item>com.jingdong.app.mall</item>
-    </string-array>
-</resources>
