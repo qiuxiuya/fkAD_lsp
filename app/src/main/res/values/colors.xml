@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_page">#F5F6F8</color>
+    <color name="bg_card">#FFFFFFFF</color>
+    <color name="bg_card_secondary">#F7F8FA</color>
+    <color name="bg_header">#FFFFFFFF</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_tertiary">#9AA0A6</color>
+    <color name="accent">#E1251B</color>
+    <color name="accent_soft">#FFF1F0</color>
+    <color name="divider">#EFEFEF</color>
+    <color name="switch_track_on">#66E1251B</color>
+    <color name="switch_thumb_on">#E1251B</color>
+    <color name="switch_track_off">#DADCE0</color>
+    <color name="switch_thumb_off">#FFFFFF</color>
+    <color name="card_stroke">#0A000000</color>
+    <color name="icon_bg">#E1251B</color>
+    <color name="icon_fg">#FFFFFF</color>
+</resources>

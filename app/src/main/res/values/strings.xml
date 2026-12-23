@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">京东净化</string>
+    <string name="xposed_description">隐藏京东底部导航分区（特价 / 首页 / 秒送 / 新品）及角标红点</string>
+    <string name="target_app_name">京东</string>
+    <string name="target_package_name">com.jingdong.app.mall</string>
+    <string name="module_badge">LSPosed 模块 · 静态作用域：京东</string>
+    <string name="master_title">启用模块</string>
+    <string name="master_subtitle">关闭后所有隐藏规则失效，恢复京东默认导航栏</string>
+    <string name="sections_title">分区隐藏</string>
+    <string name="sections_subtitle">关闭对应分区后，底部导航栏将移除该分区并自动重排</string>
+    <string name="switch_hide_tab">隐藏该分区</string>
+    <string name="switch_hide_badge">隐藏角标 / 红点</string>
+    <string name="common_title">通用</string>
+    <string name="hide_all_badges_title">隐藏全部角标</string>
+    <string name="hide_all_badges_subtitle">忽略分区设置，隐藏底部导航栏所有红点与角标</string>
+    <string name="footer_note">修改后请重启京东（或重新进入主页）生效。\n本模块仅作用于 com.jingdong.app.mall，不会修改其他应用。</string>
+    <string name="about_title">关于</string>
+    <string name="about_body">静态作用域：com.jingdong.app.mall\n适配版本：京东 16.2.85（103215）\nHook：NavigationGroup.setNavigationButton / RedPointView</string>
+    <string name="version_format">版本 %1$s</string>
+</resources>

@@ -3,4 +3,14 @@
 .apk/
 .tools/
 .venv/
-.tools/
+.gradle/
+build/
+app/build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.apk
+!dist/.gitkeep
+.idea/
+*.iml

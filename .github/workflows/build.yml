@@ -1,0 +1,155 @@
+name: Build LSPosed Module
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "版本号（例如 1.2.3；留空则从最近 tag 读取）"
+        required: false
+        default: ""
+      create_release:
+        description: "是否创建 GitHub Release（手动触发时生效）"
+        type: boolean
+        default: true
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: ver
+        shell: bash
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          INPUT_CREATE_RELEASE: ${{ github.event.inputs.create_release }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          DO_RELEASE="false"
+          if [ -n "${INPUT_VERSION:-}" ]; then
+            VERSION="$INPUT_VERSION"
+            SOURCE="workflow_dispatch"
+            if [ "${INPUT_CREATE_RELEASE:-false}" = "true" ]; then
+              DO_RELEASE="true"
+            fi
+          elif [ "${REF_TYPE:-}" = "tag" ]; then
+            VERSION="${REF_NAME}"
+            SOURCE="tag:${REF_NAME}"
+            DO_RELEASE="true"
+          else
+            VERSION="$(git describe --tags --abbrev=0 2>/dev/null || echo '1.0.0')"
+            SOURCE="git-describe"
+          fi
+          VERSION="${VERSION#v}"
+          VERSION="${VERSION// /}"
+          if [ -z "$VERSION" ]; then
+            echo "::error::无法确定版本号"
+            exit 1
+          fi
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([._-][0-9A-Za-z.-]+)?$'; then
+            echo "::warning::版本号 '$VERSION' 不是严格的 x.y.z 格式，仍继续构建"
+          fi
+          SAFE_VERSION="${VERSION//\//_}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "safe_version=$SAFE_VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "source=$SOURCE" >> "$GITHUB_OUTPUT"
+          echo "release=$DO_RELEASE" >> "$GITHUB_OUTPUT"
+          echo "Resolved version: $VERSION ($SOURCE), release=$DO_RELEASE"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare signing key (optional)
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            {
+              echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks"
+              echo "KEYSTORE_PASSWORD=${KEYSTORE_PASSWORD:-}"
+              echo "KEY_ALIAS=${KEY_ALIAS:-}"
+              echo "KEY_PASSWORD=${KEY_PASSWORD:-}"
+            } >> "$GITHUB_ENV"
+            echo "Using repository signing key"
+          else
+            echo "No KEYSTORE_BASE64 secret, release APK will be signed with debug key"
+          fi
+
+      - name: Build release APK
+        shell: bash
+        env:
+          VERSION_NAME: ${{ steps.ver.outputs.version }}
+          SAFE_VERSION: ${{ steps.ver.outputs.safe_version }}
+        run: |
+          set -euo pipefail
+          ./gradlew assembleRelease --no-daemon --stacktrace \
+            -PversionName="$VERSION_NAME"
+          mkdir -p dist
+          APK_SRC="app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK_SRC" ]; then
+            APK_SRC="app/build/outputs/apk/release/app-release-unsigned.apk"
+          fi
+          cp "$APK_SRC" "dist/JDClean-${SAFE_VERSION}.apk"
+          ls -lh dist/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JDClean-${{ steps.ver.outputs.safe_version }}
+          path: dist/*.apk
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: steps.ver.outputs.release == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: JDClean ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          files: dist/*.apk
+          generate_release_notes: true
+          prerelease: ${{ contains(steps.ver.outputs.version, '-') }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
