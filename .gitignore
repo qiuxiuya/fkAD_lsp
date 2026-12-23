@@ -1,3 +1,6 @@
 .cache/
 .temp/
 .apk/
+.tools/
+.venv/
+.tools/
